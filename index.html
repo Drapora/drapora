@@ -1,1 +1,472 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Drapora — Your Wardrobe, Reimagined</title>
+
+  <meta name="description" content="Drapora is your personal digital wardrobe. Organize your clothes, discover new outfit combinations, and define your personal style.">
+
+  <meta name="keywords" content="Drapora, digital wardrobe, outfit planner, fashion app, wardrobe organizer, personal style">
+
+  <meta name="author" content="Drapora">
+
+  <!-- OWNERSHIP VERIFICATION -->
+  <!-- Replace the placeholders below with your verification codes. -->
+
+  <!-- Google Search Console -->
+  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE">
+
+  <!-- Bing Webmaster Tools -->
+  <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE">
+
+  <!-- Add other ownership verification codes here -->
+
+  <meta name="theme-color" content="#f5f2ed">
+
+  <meta property="og:title" content="Drapora — Your Wardrobe, Reimagined">
+  <meta property="og:description" content="Your clothes. Your combinations. Your style. Discover a smarter way to manage your wardrobe.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-GITHUB-USERNAME.github.io/">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f2ed;
+      color: #24231f;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      height: 85px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8%;
+      border-bottom: 1px solid #e5e0d8;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      letter-spacing: -1.5px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: #9a795e;
+    }
+
+    .hero {
+      min-height: 650px;
+      padding: 100px 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #94765d;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: 1.08;
+      font-weight: normal;
+      letter-spacing: -3px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span {
+      color: #a58a70;
+      font-style: italic;
+    }
+
+    .hero p {
+      color: #77716a;
+      font-size: 16px;
+      max-width: 460px;
+      margin-bottom: 35px;
+      line-height: 1.9;
+    }
+
+    .button {
+      display: inline-block;
+      background: #292720;
+      color: white;
+      padding: 16px 34px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #9a795e;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      min-height: 480px;
+      background:
+        linear-gradient(135deg, rgba(40,35,30,.05), rgba(40,35,30,.1)),
+        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85')
+        center/cover;
+      position: relative;
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      background: #f5f2ed;
+      padding: 15px 22px;
+      font-family: Georgia, serif;
+      font-size: 17px;
+    }
+
+    .intro {
+      background: #292720;
+      color: #f5f2ed;
+      text-align: center;
+      padding: 100px 10%;
+    }
+
+    .intro h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .intro p {
+      color: #c3bdb2;
+      max-width: 650px;
+      margin: auto;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .features {
+      padding: 110px 8%;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: Georgia, serif;
+      font-size: 45px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      color: #817a72;
+      margin-bottom: 65px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: left;
+    }
+
+    .feature-card {
+      background: #ebe6de;
+      padding: 45px 32px;
+      min-height: 250px;
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-number {
+      color: #a58a70;
+      font-family: Georgia, serif;
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    .feature-card h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      color: #77716a;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .statement {
+      padding: 110px 8%;
+      background: #e7ded2;
+      text-align: center;
+    }
+
+    .statement h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: normal;
+      line-height: 1.3;
+    }
+
+    .statement h2 span {
+      font-style: italic;
+      color: #92765e;
+    }
+
+    .cta {
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: Georgia, serif;
+      font-size: 45px;
+      font-weight: normal;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: #77716a;
+      margin-bottom: 35px;
+    }
+
+    footer {
+      background: #292720;
+      color: #f5f2ed;
+      padding: 45px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer .logo {
+      font-size: 26px;
+    }
+
+    footer p {
+      color: #aaa49b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 6%;
+        height: 75px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 10px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+        gap: 40px;
+      }
+
+      .hero-image {
+        min-height: 380px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        padding: 80px 7%;
+      }
+
+      .intro, .statement, .cta {
+        padding: 80px 7%;
+      }
+
+      footer {
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-links {
+        gap: 10px;
+        font-size: 9px;
+      }
+
+      .logo {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <a href="#" class="logo">drapora.</a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Discover</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">The Art of Personal Style</div>
+
+      <h1>
+        Your wardrobe.<br>
+        Your rules.<br>
+        <span>Your style.</span>
+      </h1>
+
+      <p>
+        Meet Drapora — a smarter way to experience your wardrobe.
+        Organize your clothes, explore endless outfit possibilities,
+        and make every day a little more stylish.
+      </p>
+
+      <a href="#features" class="button">Discover Drapora</a>
+    </div>
+
+    <div class="hero-image">
+      <div class="image-label">
+        Style begins with you.
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="intro" id="about">
+    <h2>More than a wardrobe.<br>A personal style experience.</h2>
+
+    <p>
+      We believe getting dressed should feel effortless and inspiring.
+      Drapora brings your wardrobe into one digital space, helping you
+      rediscover what you own, create fresh combinations, and express
+      yourself with confidence.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+
+    <div class="eyebrow">A New Way to Dress</div>
+
+    <h2 class="section-heading">Designed Around Your Style</h2>
+
+    <p class="section-description">
+      Everything you need to make the most of your wardrobe.
+    </p>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-number">01</div>
+        <h3>Your Digital Closet</h3>
+        <p>
+          Bring your wardrobe together in one organized space.
+          Keep track of your pieces and rediscover forgotten favorites.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-number">02</div>
+        <h3>Effortless Outfits</h3>
+        <p>
+          Explore new combinations from the clothes you already own.
+          Turn everyday dressing into a creative experience.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-number">03</div>
+        <h3>Your Personal Style</h3>
+        <p>
+          Explore your aesthetic, experiment with different looks,
+          and build a wardrobe that truly represents you.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BRAND STATEMENT -->
+  <section class="statement">
+    <h2>
+      Less wondering what to wear.<br>
+      More <span>loving what you wear.</span>
+    </h2>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="eyebrow">Your Style Journey Starts Here</div>
+
+    <h2>Make Room for Inspiration.</h2>
+
+    <p>
+      Your wardrobe has more possibilities than you think.
+      It's time to discover them.
+    </p>
+
+    <!-- Replace # with your actual app URL when available -->
+    <a href="#" class="button">Explore Drapora</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">drapora.</div>
+
+    <p>© 2026 Drapora. All rights reserved.</p>
+
+    <p>Your wardrobe. Your rules. Your style.</p>
+  </footer>
+
+</body>
+</html>
